@@ -1,0 +1,3 @@
+[submodule "Deps/Dare"]
+	path = Deps/Dare
+	url = https://github.com/EPTONE/Dare.git

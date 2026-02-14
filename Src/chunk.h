@@ -2,19 +2,38 @@
     #define CLOX_CHUNK_H
 
 #include "common.h"
+#include "dare.h"
+#include "value.h"
+#include <stdint.h>
+
+typedef darray line_nums;
 
 typedef enum op_code {
     OP_RETURN,
+    OP_CONST,
 } op_code;
 
-typedef struct chunk {
-    size_t elements;
-    size_t size;
+typedef struct lines {
+    uintptr_t start, end;
+    size_t line_num;
+} lines;
 
-    uint8_t *ops;
+typedef struct chunk {
+
+    darray_config ops_config;
+    darray ops; // uint8_t
+    
+    val_array vals_const; // double 
+    
+    lines *current_line;
+    line_nums lines;
+
 } chunk;
 
-void init_chunk(chunk *cnk);
-void deinit_chunk(chunk *cnk);
+void chunk_init(chunk *cnk);
+void chunk_deinit(chunk *cnk);
+
+void chunk_write(chunk *cnk, uint8_t *byte, size_t line_num);
+size_t write_const(chunk *cnk, val *data);
 
 #endif /* CLOX_CHUNK_H */
